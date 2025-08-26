@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Converter - محول ماستر</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- خلفية الجسيمات المتحركة -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Master Converter Logo" class="main-logo">
+                </div>
+                <h1 class="main-title">
+                    <i class="fas fa-exchange-alt"></i>
+                    MASTER CONVERTER
+                </h1>
+                <p class="subtitle">محول الوحدات الشامل</p>
+                <p class="developer-info">المبرمج: EYAD MUHAMMED</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الرئيسية -->
+    <main class="main-content">
+        <div class="container">
+            <!-- قائمة أنواع التحويل -->
+            <div class="converter-categories">
+                <div class="category-card" data-category="calculator">
+                    <i class="fas fa-calculator"></i>
+                    <h3>الآلة الحاسبة</h3>
+                    <p>حاسبة علمية ومتقدمة</p>
+                </div>
+                
+                <div class="category-card active" data-category="currency">
+                    <i class="fas fa-coins"></i>
+                    <h3>العملات</h3>
+                    <p>تحويل العملات العالمية</p>
+                </div>
+                
+                <div class="category-card" data-category="length">
+                    <i class="fas fa-ruler"></i>
+                    <h3>الأطوال</h3>
+                    <p>متر، قدم، بوصة</p>
+                </div>
+                
+                <div class="category-card" data-category="weight">
+                    <i class="fas fa-weight"></i>
+                    <h3>الأوزان</h3>
+                    <p>كيلوجرام، رطل، أونصة</p>
+                </div>
+                
+                <div class="category-card" data-category="temperature">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3>الحرارة</h3>
+                    <p>مئوية، فهرنهايت، كلفن</p>
+                </div>
+                
+                <div class="category-card" data-category="area">
+                    <i class="fas fa-vector-square"></i>
+                    <h3>المساحة</h3>
+                    <p>متر مربع، قدم مربع</p>
+                </div>
+                
+                <div class="category-card" data-category="volume">
+                    <i class="fas fa-cube"></i>
+                    <h3>الحجم</h3>
+                    <p>لتر، جالون، متر مكعب</p>
+                </div>
+                
+                <div class="category-card" data-category="speed">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>السرعة</h3>
+                    <p>كم/ساعة، ميل/ساعة</p>
+                </div>
+                
+                <div class="category-card" data-category="energy">
+                    <i class="fas fa-bolt"></i>
+                    <h3>الطاقة</h3>
+                    <p>جول، كالوري، واط</p>
+                </div>
+                
+                <div class="category-card" data-category="pressure">
+                    <i class="fas fa-compress-arrows-alt"></i>
+                    <h3>الضغط</h3>
+                    <p>باسكال، بار، ضغط جوي</p>
+                </div>
+                
+                <div class="category-card" data-category="time">
+                    <i class="fas fa-clock"></i>
+                    <h3>الوقت</h3>
+                    <p>ثانية، دقيقة، ساعة</p>
+                </div>
+                
+                <div class="category-card" data-category="data">
+                    <i class="fas fa-hdd"></i>
+                    <h3>البيانات</h3>
+                    <p>بايت، كيلوبايت، جيجابايت</p>
+                </div>
+                
+                <div class="category-card" data-category="force">
+                    <i class="fas fa-hand-rock"></i>
+                    <h3>القوة</h3>
+                    <p>نيوتن، كيلوجرام قوة</p>
+                </div>
+            </div>
+
+            <!-- منطقة التحويل -->
+            <div class="converter-section">
+                <div class="converter-container">
+                    <div class="converter-header">
+                        <h2 id="converter-title">تحويل العملات</h2>
+                        <div class="converter-actions">
+                            <button class="action-btn" onclick="swapUnits()">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                            <button class="action-btn" onclick="clearAll()">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="converter-body">
+                        <div class="input-section">
+                            <div class="input-group">
+                                <label>من</label>
+                                <div class="input-container">
+                                    <input type="number" id="fromValue" placeholder="أدخل القيمة" step="any">
+                                    <select id="fromUnit" class="unit-select">
+                                        <!-- سيتم ملؤها بـ JavaScript -->
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="swap-button" onclick="swapUnits()">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>إلى</label>
+                                <div class="input-container">
+                                    <input type="number" id="toValue" placeholder="النتيجة" readonly>
+                                    <select id="toUnit" class="unit-select">
+                                        <!-- سيتم ملؤها بـ JavaScript -->
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-section">
+                            <div class="result-display" id="resultDisplay">
+                                <div class="result-text">أدخل قيمة للتحويل</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم التاريخ والمفضلة -->
+                <div class="sidebar">
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-history"></i> آخر التحويلات</h3>
+                        <div class="history-list" id="historyList">
+                            <div class="empty-state">لا توجد تحويلات سابقة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-star"></i> المفضلة</h3>
+                        <div class="favorites-list" id="favoritesList">
+                            <div class="empty-state">لا توجد مفضلات</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم الآلة الحاسبة -->
+            <div class="calculator-section" id="calculatorSection" style="display: none;">
+                <div class="calculator-container">
+                    <div class="calculator-header">
+                        <h2>الآلة الحاسبة المتطورة</h2>
+                        <div class="calculator-modes">
+                            <button class="mode-btn active" data-mode="basic">عادية</button>
+                            <button class="mode-btn" data-mode="scientific">علمية</button>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-body">
+                        <!-- شاشة العرض -->
+                        <div class="calculator-display">
+                            <div class="display-history" id="displayHistory"></div>
+                            <div class="display-current" id="displayCurrent">0</div>
+                        </div>
+                        
+                        <!-- الأزرار العلمية (مخفية في البداية) -->
+                        <div class="scientific-buttons" id="scientificButtons" style="display: none;">
+                            <div class="button-row">
+                                <button class="calc-btn function-btn" data-action="deg">DEG</button>
+                                <button class="calc-btn function-btn" data-action="rad">RAD</button>
+                                <button class="calc-btn function-btn" data-action="sin">sin</button>
+                                <button class="calc-btn function-btn" data-action="cos">cos</button>
+                                <button class="calc-btn function-btn" data-action="tan">tan</button>
+                            </div>
+                            <div class="button-row">
+                                <button class="calc-btn function-btn" data-action="ln">ln</button>
+                                <button class="calc-btn function-btn" data-action="log">log</button>
+                                <button class="calc-btn function-btn" data-action="sqrt">√</button>
+                                <button class="calc-btn function-btn" data-action="power">x²</button>
+                                <button class="calc-btn function-btn" data-action="power3">x³</button>
+                            </div>
+                            <div class="button-row">
+                                <button class="calc-btn function-btn" data-action="powerN">x^y</button>
+                                <button class="calc-btn function-btn" data-action="nthRoot">ⁿ√x</button>
+                                <button class="calc-btn function-btn" data-action="cbrt">∛</button>
+                                <button class="calc-btn function-btn" data-action="percent">%</button>
+                                <button class="calc-btn function-btn" data-action="factorial">x!</button>
+                            </div>
+                            <div class="button-row">
+                                <button class="calc-btn function-btn" data-action="pi">π</button>
+                                <button class="calc-btn function-btn" data-action="e">e</button>
+                                <button class="calc-btn function-btn" data-action="exp">exp</button>
+                                <button class="calc-btn function-btn" data-action="abs">|x|</button>
+                                <button class="calc-btn function-btn" data-action="inverse">1/x</button>
+                            </div>
+                        </div>
+                        
+                        <!-- الأزرار الأساسية -->
+                        <div class="basic-buttons">
+                            <div class="button-row">
+                                <button class="calc-btn clear-btn" data-action="clear">C</button>
+                                <button class="calc-btn clear-btn" data-action="clearEntry">CE</button>
+                                <button class="calc-btn operator-btn" data-action="backspace">⌫</button>
+                                <button class="calc-btn operator-btn" data-action="divide">÷</button>
+                            </div>
+                            <div class="button-row">
+                                <button class="calc-btn number-btn" data-number="7">7</button>
+                                <button class="calc-btn number-btn" data-number="8">8</button>
+                                <button class="calc-btn number-btn" data-number="9">9</button>
+                                <button class="calc-btn operator-btn" data-action="multiply">×</button>
+                            </div>
+                            <div class="button-row">
+                                <button class="calc-btn number-btn" data-number="4">4</button>
+                                <button class="calc-btn number-btn" data-number="5">5</button>
+                                <button class="calc-btn number-btn" data-number="6">6</button>
+                                <button class="calc-btn operator-btn" data-action="subtract">-</button>
+                            </div>
+                            <div class="button-row">
+                                <button class="calc-btn number-btn" data-number="1">1</button>
+                                <button class="calc-btn number-btn" data-number="2">2</button>
+                                <button class="calc-btn number-btn" data-number="3">3</button>
+                                <button class="calc-btn operator-btn" data-action="add">+</button>
+                            </div>
+                            <div class="button-row">
+                                <button class="calc-btn number-btn zero-btn" data-number="0">0</button>
+                                <button class="calc-btn number-btn" data-action="decimal">.</button>
+                                <button class="calc-btn equals-btn" data-action="equals">=</button>
+                            </div>
+                        </div>
+                        
+                        <!-- تاريخ العمليات -->
+                        <div class="calculator-history">
+                            <h4><i class="fas fa-history"></i> تاريخ العمليات</h4>
+                            <div class="history-items" id="calculatorHistory">
+                                <div class="empty-state">لا توجد عمليات سابقة</div>
+                            </div>
+                            <button class="clear-history-btn" onclick="clearCalculatorHistory()">
+                                <i class="fas fa-trash"></i> مسح التاريخ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Master Converter - جميع الحقوق محفوظة</p>
+            <p>تطوير: EYAD MUHAMMED</p>
+            
+            <!-- زر الواتساب في الأسفل -->
+            <div class="footer-whatsapp-btn" onclick="openWhatsApp()">
+                <i class="fab fa-whatsapp"></i>
+                <span>تواصل واتساب</span>
+                <div class="phone-number">01092376753</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
